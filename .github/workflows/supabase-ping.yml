@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Ping Supabase REST
         run: |
-          curl -fsS -X GET \
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -m 60 -X GET \
             -H "apikey: sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
             -H "Authorization: Bearer sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
             "https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/kamar?select=id&limit=1" \
