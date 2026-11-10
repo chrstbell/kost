@@ -1,0 +1,18 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '0 3 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST
+        run: |
+          curl -fsS -X GET \
+            -H "apikey: sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
+            -H "Authorization: Bearer sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
+            "https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/kamar?select=id&limit=1" \
+            -o /dev/null -w "HTTP %{http_code}\n"

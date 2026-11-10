@@ -1,0 +1,280 @@
+{
+  "info": {
+    "_postman_id": "9f1c2a70-6d3e-4b1a-9c8e-kostapp0002",
+    "name": "Kost App",
+    "description": "CRUD API aplikasi manajemen KosKu (mockapi.io, plan gratis = 2 resource).\n\nRESOURCE 1: kamar  -> nomor, jenis, harga, status\nRESOURCE 2: kost   -> berisi Penghuni + Pembayaran, dibedakan kolom `tipe` (penghuni | pembayaran)\n\n=== CARA PAKAI ===\n1. Klik collection \"Kost App\" -> tab Variables -> ganti baseUrl dengan URL project BARU kamu (format: https://<id>.mockapi.io/) -> Save.\n2. Selalu jalankan GET dulu (folder 1/2/3) untuk melihat data + salin nilai `id` dari response.\n3. Untuk GET by ID / PUT / DELETE / ubah isi variable `id` di tab Variables collection (atau tulis langsung id-nya di URL, misal /kost/5).\n4. Request POST & PUT: tab Body -> raw -> JSON. Header Content-Type: application/json sudah disetel di collection, tidak perlu ditambah manual.\n5. Urutan seed: buat 2 resource di mockapi -> jalankan folder \"4. Seed Data\" (9 POST) -> GET lagi untuk cek.\n\n=== EXPECTED STATUS ===\nGET 200 | POST 201 | PUT 200 | DELETE 200",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://6ac34473ae53bf25b80e4925.mockapi.io/" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Kamar (resource: kamar)",
+      "item": [
+        {
+          "name": "GET - Semua Kamar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kamar", "host": [ "{{baseUrl}}" ], "path": [ "kamar" ] },
+            "description": "lib/service/kamar_service.dart:7 (listData) -> kamar_page.dart:17 (daftar) & beranda.dart:14 (kartu Kamar Kosong)"
+          }
+        },
+        {
+          "name": "GET - Kamar by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kamar/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kamar", "{{id}}" ] },
+            "description": "lib/service/kamar_service.dart:28 (getById) -> kamar_detail.dart:18 & kamar_update_form.dart:23"
+          }
+        },
+        {
+          "name": "POST - Tambah Kamar",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomor\": \"C1\",\n  \"jenis\": \"Suite\",\n  \"harga\": \"1500000\",\n  \"status\": \"kosong\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kamar", "host": [ "{{baseUrl}}" ], "path": [ "kamar" ] },
+            "description": "lib/service/kamar_service.dart:15 (simpan) -> kamar_form.dart:89"
+          }
+        },
+        {
+          "name": "PUT - Ubah Kamar",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomor\": \"A1\",\n  \"jenis\": \"Single\",\n  \"harga\": \"900000\",\n  \"status\": \"terisi\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kamar/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kamar", "{{id}}" ] },
+            "description": "lib/service/kamar_service.dart:22 (ubah) -> kamar_update_form.dart:111"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Kamar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kamar/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kamar", "{{id}}" ] },
+            "description": "lib/service/kamar_service.dart:34 (hapus) -> kamar_detail.dart:97"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Penghuni (resource: kost, tipe=penghuni)",
+      "item": [
+        {
+          "name": "GET - Semua Penghuni (GET /kost, difilter client-side)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] },
+            "description": "lib/service/penghuni_service.dart:7 (listData) -> ambil /kost lalu where tipe == 'penghuni'. Dipakai penghuni_page.dart:18 & beranda.dart:19"
+          }
+        },
+        {
+          "name": "GET - Penghuni by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/penghuni_service.dart:28 (getById) -> penghuni_detail.dart:18 & penghuni_update_form.dart:23. Id harus row bertipe penghuni."
+          }
+        },
+        {
+          "name": "POST - Tambah Penghuni",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Rina Marlina\",\n  \"no_hp\": \"081345678901\",\n  \"kamar\": \"A2\",\n  \"tgl_masuk\": \"2026-10-05\",\n  \"tipe\": \"penghuni\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] },
+            "description": "lib/service/penghuni_service.dart:15 (simpan) -> penghuni_form.dart:89. Kolom `tipe` di-inject otomatis oleh service."
+          }
+        },
+        {
+          "name": "PUT - Ubah Penghuni",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"no_hp\": \"081234567890\",\n  \"kamar\": \"B1\",\n  \"tgl_masuk\": \"2026-10-01\",\n  \"tipe\": \"penghuni\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/penghuni_service.dart:22 (ubah) -> penghuni_update_form.dart:111"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Penghuni",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/penghuni_service.dart:34 (hapus) -> penghuni_detail.dart:98"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pembayaran (resource: kost, tipe=pembayaran)",
+      "item": [
+        {
+          "name": "GET - Semua Pembayaran (GET /kost, difilter client-side)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] },
+            "description": "lib/service/pembayaran_service.dart:7 (listData) -> ambil /kost lalu where tipe == 'pembayaran'. Dipakai pembayaran_page.dart:17 (list + laporan) & beranda.dart:24"
+          }
+        },
+        {
+          "name": "GET - Pembayaran by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/pembayaran_service.dart:28 (getById) -> pembayaran_detail.dart:19 & pembayaran_update_form.dart:24. Id harus row bertipe pembayaran."
+          }
+        },
+        {
+          "name": "POST - Tambah Pembayaran",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_penghuni\": \"Rina Marlina\",\n  \"periode\": \"Oktober 2026\",\n  \"jumlah\": \"1200000\",\n  \"status\": \"lunas\",\n  \"tipe\": \"pembayaran\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] },
+            "description": "lib/service/pembayaran_service.dart:16 (simpan) -> pembayaran_form.dart:90"
+          }
+        },
+        {
+          "name": "PUT - Ubah Pembayaran",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_penghuni\": \"Budi Santoso\",\n  \"periode\": \"Oktober 2026\",\n  \"jumlah\": \"850000\",\n  \"status\": \"belum\",\n  \"tipe\": \"pembayaran\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/pembayaran_service.dart:23 (ubah) -> pembayaran_update_form.dart:113"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Pembayaran",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}kost/{{id}}", "host": [ "{{baseUrl}}" ], "path": [ "kost", "{{id}}" ] },
+            "description": "lib/service/pembayaran_service.dart:34 (hapus) -> pembayaran_detail.dart:99"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Seed Data (jalankan sekali setelah resource dibuat)",
+      "item": [
+        {
+          "name": "POST kamar - A1",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nomor\": \"A1\",\n  \"jenis\": \"Single\",\n  \"harga\": \"850000\",\n  \"status\": \"terisi\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kamar", "host": [ "{{baseUrl}}" ], "path": [ "kamar" ] }
+          }
+        },
+        {
+          "name": "POST kamar - A2",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nomor\": \"A2\",\n  \"jenis\": \"Double\",\n  \"harga\": \"1200000\",\n  \"status\": \"kosong\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kamar", "host": [ "{{baseUrl}}" ], "path": [ "kamar" ] }
+          }
+        },
+        {
+          "name": "POST kamar - B1",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nomor\": \"B1\",\n  \"jenis\": \"AC\",\n  \"harga\": \"950000\",\n  \"status\": \"kosong\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kamar", "host": [ "{{baseUrl}}" ], "path": [ "kamar" ] }
+          }
+        },
+        {
+          "name": "POST kost - penghuni Budi Santoso",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"no_hp\": \"081234567890\",\n  \"kamar\": \"A1\",\n  \"tgl_masuk\": \"2026-10-01\",\n  \"tipe\": \"penghuni\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        },
+        {
+          "name": "POST kost - penghuni Siti Aminah",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Siti Aminah\",\n  \"no_hp\": \"081298765432\",\n  \"kamar\": \"B1\",\n  \"tgl_masuk\": \"2026-09-15\",\n  \"tipe\": \"penghuni\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        },
+        {
+          "name": "POST kost - penghuni Andi Wijaya",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama\": \"Andi Wijaya\",\n  \"no_hp\": \"08111222333\",\n  \"kamar\": \"A1\",\n  \"tgl_masuk\": \"2026-08-01\",\n  \"tipe\": \"penghuni\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        },
+        {
+          "name": "POST kost - pembayaran Budi (lunas)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama_penghuni\": \"Budi Santoso\",\n  \"periode\": \"Oktober 2026\",\n  \"jumlah\": \"850000\",\n  \"status\": \"lunas\",\n  \"tipe\": \"pembayaran\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        },
+        {
+          "name": "POST kost - pembayaran Siti (belum)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama_penghuni\": \"Siti Aminah\",\n  \"periode\": \"Oktober 2026\",\n  \"jumlah\": \"950000\",\n  \"status\": \"belum\",\n  \"tipe\": \"pembayaran\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        },
+        {
+          "name": "POST kost - pembayaran Andi (lunas)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"nama_penghuni\": \"Andi Wijaya\",\n  \"periode\": \"Agustus 2026\",\n  \"jumlah\": \"850000\",\n  \"status\": \"lunas\",\n  \"tipe\": \"pembayaran\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}kost", "host": [ "{{baseUrl}}" ], "path": [ "kost" ] }
+          }
+        }
+      ]
+    }
+  ]
+}
