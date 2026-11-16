@@ -2,7 +2,7 @@ name: Supabase Keep-Alive
 
 on:
   schedule:
-    - cron: '0 3 */2 * *'
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 jobs:
@@ -11,8 +11,11 @@ jobs:
     steps:
       - name: Ping Supabase REST
         run: |
-          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -m 60 -X GET \
-            -H "apikey: sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
-            -H "Authorization: Bearer sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
-            "https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/kamar?select=id&limit=1" \
-            -o /dev/null -w "HTTP %{http_code}\n"
+          for i in 1 2 3; do
+            curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -m 60 -X GET \
+              -H "apikey: sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
+              -H "Authorization: Bearer sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ" \
+              "https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/kamar?select=id&limit=1" \
+              -o /dev/null -w "run $i: HTTP %{http_code}\n"
+            sleep 5
+          done
