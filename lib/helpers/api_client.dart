@@ -1,7 +1,22 @@
 import 'package:dio/dio.dart';
 
-const String _baseUrl = 'https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/';
-const String _kunci = 'sb_publishable_qP7y3N8ElJM8EIBcJkD2VQ_i5geytMQ';
+const String _baseUrl = String.fromEnvironment(
+  'SUPABASE_URL',
+  defaultValue: 'https://mrtypuezaqrxrmlueony.supabase.co/rest/v1/',
+);
+
+String _ambilKunci() {
+  const kunci = String.fromEnvironment('SUPABASE_KEY');
+  if (kunci.isEmpty) {
+    throw StateError(
+      'SUPABASE_KEY belum diisi. Jalankan dengan '
+      '--dart-define-from-file=env.json (lihat README).',
+    );
+  }
+  return kunci;
+}
+
+final String _kunci = _ambilKunci();
 
 final Dio dio = Dio(
   BaseOptions(

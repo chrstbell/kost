@@ -1,3 +1,8 @@
+# Secrets / konfigurasi lokal (jangan pernah di-commit)
+.env
+.env.*
+env.json
+
 # Miscellaneous
 *.class
 *.log
